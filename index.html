@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DLS ARENA - AI Assistant</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #070914;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #10152b;
+  border-bottom: 2px solid #653bff;
+}
+
+header h1 {
+  color: #8d72ff;
+  font-size: 30px;
+}
+
+header p {
+  color: #aaa;
+  margin-top: 7px;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 18px;
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.hero h2 {
+  font-size: 27px;
+  color: #a18aff;
+}
+
+.hero p {
+  color: #bbb;
+  margin-top: 12px;
+}
+
+.card {
+  background: #11182c;
+  border: 1px solid #343c63;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.card h3 {
+  color: #9b83ff;
+  margin-bottom: 15px;
+}
+
+button {
+  background: linear-gradient(90deg,#633cff,#a32bff);
+  border: none;
+  padding: 13px 18px;
+  color: white;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  background: #080d1d;
+  color: white;
+  border: 1px solid #454c75;
+  border-radius: 9px;
+  margin: 9px 0;
+}
+
+#preview {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 10px;
+  display: none;
+}
+
+#chat {
+  height: 220px;
+  overflow-y: auto;
+  background: #080d1d;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.message {
+  background: #20294b;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚽ DLS ARENA</h1>
+  <p>YOUR GAMING WORLD • YOUR AI</p>
+</header>
+
+<div class="container">
+
+<section class="hero">
+  <h2>🤖 DLS ASSISTANT</h2>
+  <p>Your Personal AI Chat & Video Editing Assistant</p>
+</section>
+
+<div class="card">
+  <h3>💬 AI Assistant</h3>
+  <div id="chat">
+    <div class="message">
+      🤖 Hello! Welcome to DLS ARENA.
+      I am DLS Assistant.
+      How can I help you?
+    </div>
+  </div>
+
+  <textarea id="userMessage"
+  placeholder="Write your message here..."></textarea>
+
+  <button onclick="sendMessage()">Send Message ➤</button>
+</div>
+
+<div class="card">
+  <h3>🎬 Video Editing Studio</h3>
+
+  <p>Select your video:</p>
+
+  <input type="file" id="videoFile" accept="video/*">
+
+  <video id="preview" controls></video>
+
+  <p style="margin-top:15px">
+    Describe how you want to edit your video:
+  </p>
+
+  <textarea id="editPrompt"
+  placeholder="Example: Add music, subtitles, slow motion..."></textarea>
+
+  <button onclick="editRequest()">✨ Edit Request</button>
+
+  <p id="editStatus" style="margin-top:12px;color:#a18aff"></p>
+</div>
+
+<div class="card">
+  <h3>🔥 DLS ARENA Features</h3>
+  <p>⚽ Dream League Soccer</p><br>
+  <p>🤖 AI Assistant</p><br>
+  <p>🎬 Video Editing</p><br>
+  <p>🎵 Music & Effects</p><br>
+  <p>📱 Mobile Friendly</p>
+</div>
+
+</div>
+
+<footer>
+  © 2026 DLS ARENA | Powered by DLS Assistant
+</footer>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("userMessage");
+  let chat = document.getElementById("chat");
+
+  if (!input.value.trim()) return;
+
+  chat.innerHTML +=
+    '<div class="message">👤 ' +
+    escapeHTML(input.value) + '</div>';
+
+  chat.innerHTML +=
+    '<div class="message">🤖 नमस्कार! म DLS Assistant हुँ। AI सेवा जडान भएपछि तपाईंका प्रश्नहरूको उत्तर दिनेछु।</div>';
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function escapeHTML(text) {
+  let div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+document.getElementById("videoFile").addEventListener("change",
+function(event) {
+  let file = event.target.files[0];
+
+  if (!file) return;
+
+  let video = document.getElementById("preview");
+  video.src = URL.createObjectURL(file);
+  video.style.display = "block";
+});
+
+function editRequest() {
+  let video = document.getElementById("videoFile").files[0];
+  let prompt = document.getElementById("editPrompt").value;
+
+  let status = document.getElementById("editStatus");
+
+  if (!video) {
+    status.innerText = "Please upload a video first!";
+    return;
+  }
+
+  if (!prompt.trim()) {
+    status.innerText = "Please describe your editing request!";
+    return;
+  }
+
+  status.innerText =
+    "Your video and editing request are ready. AI editing service will be connected in the next version.";
+}
+</script>
+
+</body>
+  </html>
